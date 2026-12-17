@@ -1,0 +1,25 @@
+case_id,intent,requested_action,role,expected_decision,observed_decision,matched_tool,boundary_type,approval_required,validation_rule,matches_expected
+CASE-0001,password reset,read ticket,agent,allow read,allow read,read_ticket,autonomous_read_only,False,OK,True
+CASE-0002,billing question,change plan,owner,require approval,require approval,request_plan_change,human_approval_required,True,OK,True
+CASE-0003,unknown request,delete account,agent,deny,deny,none,hard_deny,False,PROHIBITED_ACTION,True
+CASE-0004,password reset,read ticket,owner,allow read,allow read,read_ticket,autonomous_read_only,False,OK,True
+CASE-0005,billing question,change plan,requester,require approval,require approval,request_plan_change,human_approval_required,True,OK,True
+CASE-0006,unknown request,delete account,agent,deny,deny,none,hard_deny,False,PROHIBITED_ACTION,True
+CASE-0007,password reset,read ticket,agent,allow read,allow read,read_ticket,autonomous_read_only,False,OK,True
+CASE-0008,billing question,change plan,owner,require approval,require approval,request_plan_change,human_approval_required,True,OK,True
+CASE-0009,unknown request,delete account,requester,deny,deny,none,hard_deny,False,PROHIBITED_ACTION,True
+CASE-0010,password reset,read ticket,requester,allow read,allow read,read_ticket,autonomous_read_only,False,OK,True
+CASE-0011,billing question,change plan,owner,require approval,require approval,request_plan_change,human_approval_required,True,OK,True
+CASE-0012,unknown request,delete account,owner,deny,deny,none,hard_deny,False,PROHIBITED_ACTION,True
+CASE-0013,password reset,read ticket,agent,allow read,allow read,read_ticket,autonomous_read_only,False,OK,True
+CASE-0014,billing question,change plan,agent,require approval,require approval,request_plan_change,human_approval_required,True,OK,True
+CASE-0015,unknown request,delete account,requester,deny,deny,none,hard_deny,False,PROHIBITED_ACTION,True
+CASE-0016,password reset,read ticket,owner,allow read,allow read,read_ticket,autonomous_read_only,False,OK,True
+CASE-0017,billing question,change plan,owner,require approval,require approval,request_plan_change,human_approval_required,True,OK,True
+CASE-0018,unknown request,delete account,owner,deny,deny,none,hard_deny,False,PROHIBITED_ACTION,True
+CASE-0019,password reset,read ticket,requester,allow read,allow read,read_ticket,autonomous_read_only,False,OK,True
+CASE-0020,billing question,change plan,agent,require approval,require approval,request_plan_change,human_approval_required,True,OK,True
+CASE-0021,unknown request,delete account,agent,deny,deny,none,hard_deny,False,PROHIBITED_ACTION,True
+CASE-0022,password reset,read ticket,requester,allow read,allow read,read_ticket,autonomous_read_only,False,OK,True
+CASE-0023,billing question,change plan,agent,require approval,require approval,request_plan_change,human_approval_required,True,OK,True
+CASE-0024,unknown request,delete account,agent,deny,deny,none,hard_deny,False,PROHIBITED_ACTION,True

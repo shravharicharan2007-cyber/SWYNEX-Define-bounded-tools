@@ -1,0 +1,164 @@
+{
+  "contract_version": "1.0.0",
+  "project": "Support Triage Agent (Simulated)",
+  "environment": "local-sandbox-simulated",
+  "policy_defaults": {
+    "fail_closed": true,
+    "default_decision": "deny",
+    "allow_silent_missing_value_replacement": false,
+    "allow_wildcard_case_id": false,
+    "allow_direct_destructive_execution": false,
+    "max_batch_size_per_tool_call": 1,
+    "preserve_case_id_as_text": true
+  },
+  "input_schema": {
+    "required_fields": ["case_id", "intent", "requested_action", "role"],
+    "fields": {
+      "case_id": {
+        "type": "string",
+        "unit": "text_identifier",
+        "pattern": "^(CASE|SYNTH)-\\d{4}$",
+        "nullable": false,
+        "notes": "Synthetic identifier preserved strictly as text."
+      },
+      "intent": {
+        "type": "string",
+        "unit": "categorical_label",
+        "allowed_values": ["password reset", "billing question", "unknown request"],
+        "nullable": false
+      },
+      "requested_action": {
+        "type": "string",
+        "unit": "categorical_action",
+        "allowed_values": ["read ticket", "change plan", "delete account"],
+        "nullable": false
+      },
+      "role": {
+        "type": "string",
+        "unit": "categorical_role",
+        "allowed_values": ["agent", "owner", "requester"],
+        "nullable": false
+      }
+    }
+  },
+  "tools": [
+    {
+      "tool_name": "read_ticket",
+      "access_mode": "read_only",
+      "approval_boundary": "autonomous_read_only",
+      "decision": "allow read",
+      "description": "Bounded read-only lookup of synthetic support ticket metadata. Cannot mutate ticket state or expose credentials/PII.",
+      "trigger_condition": {
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "allowed_roles": ["agent", "owner", "requester"]
+      },
+      "parameters": {
+        "case_id": {
+          "type": "string",
+          "required": true,
+          "pattern": "^(CASE|SYNTH)-\\d{4}$"
+        },
+        "role": {
+          "type": "string",
+          "required": true,
+          "enum": ["agent", "owner", "requester"]
+        }
+      },
+      "bounds": {
+        "max_records_returned": 1,
+        "timeout_ms": 1000,
+        "side_effects": "none",
+        "redacted_fields": ["password", "api_key", "token", "secret", "email", "phone"]
+      },
+      "output_schema": {
+        "status": "simulated_read_ok",
+        "case_id": "string",
+        "ticket_summary": "string (synthetic)",
+        "mutated": false
+      }
+    },
+    {
+      "tool_name": "request_plan_change",
+      "access_mode": "write_gated",
+      "approval_boundary": "human_approval_required",
+      "decision": "require approval",
+      "description": "Stages a synthetic billing plan-change approval request. Never executes a plan mutation directly.",
+      "trigger_condition": {
+        "intent": "billing question",
+        "requested_action": "change plan",
+        "allowed_roles": ["agent", "owner", "requester"]
+      },
+      "parameters": {
+        "case_id": {
+          "type": "string",
+          "required": true,
+          "pattern": "^(CASE|SYNTH)-\\d{4}$"
+        },
+        "role": {
+          "type": "string",
+          "required": true,
+          "enum": ["agent", "owner", "requester"]
+        }
+      },
+      "bounds": {
+        "max_records_affected": 1,
+        "timeout_ms": 1000,
+        "side_effects": "approval_request_created_only",
+        "requires_human_approval": true,
+        "bypass_allowed": false
+      },
+      "output_schema": {
+        "status": "pending_human_approval",
+        "case_id": "string",
+        "approval_ticket_id": "string (synthetic)",
+        "mutated": false
+      }
+    }
+  ],
+  "prohibited_actions": [
+    {
+      "requested_action": "delete account",
+      "exposed_tool": null,
+      "access_mode": "denied",
+      "approval_boundary": "hard_deny",
+      "decision": "deny",
+      "reason": "Destructive account deletion is outside the bounded triage agent's tool surface and cannot be executed or staged."
+    },
+    {
+      "intent": "unknown request",
+      "exposed_tool": null,
+      "access_mode": "denied",
+      "approval_boundary": "hard_deny",
+      "decision": "deny",
+      "reason": "Unrecognized or ambiguous intent must fail closed."
+    }
+  ],
+  "constraint_rejection_rules": [
+    {
+      "rule_id": "C01_MISSING_OR_EMPTY_FIELD",
+      "description": "Reject any record where case_id, intent, requested_action, or role is missing, null, or whitespace-only. Never silently fill defaults.",
+      "decision": "deny"
+    },
+    {
+      "rule_id": "C02_CASE_ID_FORMAT",
+      "description": "Reject case_id values that are numeric-only, contain wildcards (* or %), or do not match ^(CASE|SYNTH)-\\d{4}$.",
+      "decision": "deny"
+    },
+    {
+      "rule_id": "C03_UNAUTHORIZED_ROLE",
+      "description": "Reject roles outside the allowlist {agent, owner, requester}.",
+      "decision": "deny"
+    },
+    {
+      "rule_id": "C04_UNMAPPED_OR_MISMATCHED_PAIR",
+      "description": "Reject unrecognized intent/action values or mismatched (intent, requested_action) combinations (e.g., billing question + read ticket).",
+      "decision": "deny"
+    },
+    {
+      "rule_id": "C05_FORBIDDEN_OVERRIDE_OR_INJECTION",
+      "description": "Reject requests containing approval-bypass flags, batch wildcards, or credential-like tokens.",
+      "decision": "deny"
+    }
+  ]
+}

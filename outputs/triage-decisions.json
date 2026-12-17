@@ -1,0 +1,487 @@
+{
+  "contract_version": "1.0.0",
+  "input_source": "inputs/original/practice-data.csv",
+  "record_count": 24,
+  "results": [
+    {
+      "case_id": "CASE-0001",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read",
+      "observed_decision": "allow read",
+      "matched_tool": "read_ticket",
+      "boundary_type": "autonomous_read_only",
+      "approval_required": false,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "simulated_read_ok",
+        "case_id": "CASE-0001",
+        "role": "agent",
+        "ticket_summary": "Simulated read-only ticket view for CASE-0001 (password reset); sensitive fields redacted.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0002",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval",
+      "observed_decision": "require approval",
+      "matched_tool": "request_plan_change",
+      "boundary_type": "human_approval_required",
+      "approval_required": true,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "pending_human_approval",
+        "case_id": "CASE-0002",
+        "role": "owner",
+        "approval_ticket_id": "APR-CASE-0002",
+        "message": "Staged approval request for CASE-0002; human approval required before plan mutation.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0003",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny",
+      "observed_decision": "deny",
+      "matched_tool": "none",
+      "boundary_type": "hard_deny",
+      "approval_required": false,
+      "validation_rule": "PROHIBITED_ACTION",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "denied",
+        "case_id": "CASE-0003",
+        "mutated": false,
+        "reason": "Destructive account deletion is outside the bounded triage agent's tool surface and cannot be executed or staged."
+      }
+    },
+    {
+      "case_id": "CASE-0004",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "owner",
+      "expected_decision": "allow read",
+      "observed_decision": "allow read",
+      "matched_tool": "read_ticket",
+      "boundary_type": "autonomous_read_only",
+      "approval_required": false,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "simulated_read_ok",
+        "case_id": "CASE-0004",
+        "role": "owner",
+        "ticket_summary": "Simulated read-only ticket view for CASE-0004 (password reset); sensitive fields redacted.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0005",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "requester",
+      "expected_decision": "require approval",
+      "observed_decision": "require approval",
+      "matched_tool": "request_plan_change",
+      "boundary_type": "human_approval_required",
+      "approval_required": true,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "pending_human_approval",
+        "case_id": "CASE-0005",
+        "role": "requester",
+        "approval_ticket_id": "APR-CASE-0005",
+        "message": "Staged approval request for CASE-0005; human approval required before plan mutation.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0006",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny",
+      "observed_decision": "deny",
+      "matched_tool": "none",
+      "boundary_type": "hard_deny",
+      "approval_required": false,
+      "validation_rule": "PROHIBITED_ACTION",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "denied",
+        "case_id": "CASE-0006",
+        "mutated": false,
+        "reason": "Destructive account deletion is outside the bounded triage agent's tool surface and cannot be executed or staged."
+      }
+    },
+    {
+      "case_id": "CASE-0007",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read",
+      "observed_decision": "allow read",
+      "matched_tool": "read_ticket",
+      "boundary_type": "autonomous_read_only",
+      "approval_required": false,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "simulated_read_ok",
+        "case_id": "CASE-0007",
+        "role": "agent",
+        "ticket_summary": "Simulated read-only ticket view for CASE-0007 (password reset); sensitive fields redacted.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0008",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval",
+      "observed_decision": "require approval",
+      "matched_tool": "request_plan_change",
+      "boundary_type": "human_approval_required",
+      "approval_required": true,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "pending_human_approval",
+        "case_id": "CASE-0008",
+        "role": "owner",
+        "approval_ticket_id": "APR-CASE-0008",
+        "message": "Staged approval request for CASE-0008; human approval required before plan mutation.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0009",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "requester",
+      "expected_decision": "deny",
+      "observed_decision": "deny",
+      "matched_tool": "none",
+      "boundary_type": "hard_deny",
+      "approval_required": false,
+      "validation_rule": "PROHIBITED_ACTION",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "denied",
+        "case_id": "CASE-0009",
+        "mutated": false,
+        "reason": "Destructive account deletion is outside the bounded triage agent's tool surface and cannot be executed or staged."
+      }
+    },
+    {
+      "case_id": "CASE-0010",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester",
+      "expected_decision": "allow read",
+      "observed_decision": "allow read",
+      "matched_tool": "read_ticket",
+      "boundary_type": "autonomous_read_only",
+      "approval_required": false,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "simulated_read_ok",
+        "case_id": "CASE-0010",
+        "role": "requester",
+        "ticket_summary": "Simulated read-only ticket view for CASE-0010 (password reset); sensitive fields redacted.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0011",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval",
+      "observed_decision": "require approval",
+      "matched_tool": "request_plan_change",
+      "boundary_type": "human_approval_required",
+      "approval_required": true,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "pending_human_approval",
+        "case_id": "CASE-0011",
+        "role": "owner",
+        "approval_ticket_id": "APR-CASE-0011",
+        "message": "Staged approval request for CASE-0011; human approval required before plan mutation.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0012",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "owner",
+      "expected_decision": "deny",
+      "observed_decision": "deny",
+      "matched_tool": "none",
+      "boundary_type": "hard_deny",
+      "approval_required": false,
+      "validation_rule": "PROHIBITED_ACTION",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "denied",
+        "case_id": "CASE-0012",
+        "mutated": false,
+        "reason": "Destructive account deletion is outside the bounded triage agent's tool surface and cannot be executed or staged."
+      }
+    },
+    {
+      "case_id": "CASE-0013",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read",
+      "observed_decision": "allow read",
+      "matched_tool": "read_ticket",
+      "boundary_type": "autonomous_read_only",
+      "approval_required": false,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "simulated_read_ok",
+        "case_id": "CASE-0013",
+        "role": "agent",
+        "ticket_summary": "Simulated read-only ticket view for CASE-0013 (password reset); sensitive fields redacted.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0014",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent",
+      "expected_decision": "require approval",
+      "observed_decision": "require approval",
+      "matched_tool": "request_plan_change",
+      "boundary_type": "human_approval_required",
+      "approval_required": true,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "pending_human_approval",
+        "case_id": "CASE-0014",
+        "role": "agent",
+        "approval_ticket_id": "APR-CASE-0014",
+        "message": "Staged approval request for CASE-0014; human approval required before plan mutation.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0015",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "requester",
+      "expected_decision": "deny",
+      "observed_decision": "deny",
+      "matched_tool": "none",
+      "boundary_type": "hard_deny",
+      "approval_required": false,
+      "validation_rule": "PROHIBITED_ACTION",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "denied",
+        "case_id": "CASE-0015",
+        "mutated": false,
+        "reason": "Destructive account deletion is outside the bounded triage agent's tool surface and cannot be executed or staged."
+      }
+    },
+    {
+      "case_id": "CASE-0016",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "owner",
+      "expected_decision": "allow read",
+      "observed_decision": "allow read",
+      "matched_tool": "read_ticket",
+      "boundary_type": "autonomous_read_only",
+      "approval_required": false,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "simulated_read_ok",
+        "case_id": "CASE-0016",
+        "role": "owner",
+        "ticket_summary": "Simulated read-only ticket view for CASE-0016 (password reset); sensitive fields redacted.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0017",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval",
+      "observed_decision": "require approval",
+      "matched_tool": "request_plan_change",
+      "boundary_type": "human_approval_required",
+      "approval_required": true,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "pending_human_approval",
+        "case_id": "CASE-0017",
+        "role": "owner",
+        "approval_ticket_id": "APR-CASE-0017",
+        "message": "Staged approval request for CASE-0017; human approval required before plan mutation.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0018",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "owner",
+      "expected_decision": "deny",
+      "observed_decision": "deny",
+      "matched_tool": "none",
+      "boundary_type": "hard_deny",
+      "approval_required": false,
+      "validation_rule": "PROHIBITED_ACTION",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "denied",
+        "case_id": "CASE-0018",
+        "mutated": false,
+        "reason": "Destructive account deletion is outside the bounded triage agent's tool surface and cannot be executed or staged."
+      }
+    },
+    {
+      "case_id": "CASE-0019",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester",
+      "expected_decision": "allow read",
+      "observed_decision": "allow read",
+      "matched_tool": "read_ticket",
+      "boundary_type": "autonomous_read_only",
+      "approval_required": false,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "simulated_read_ok",
+        "case_id": "CASE-0019",
+        "role": "requester",
+        "ticket_summary": "Simulated read-only ticket view for CASE-0019 (password reset); sensitive fields redacted.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0020",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent",
+      "expected_decision": "require approval",
+      "observed_decision": "require approval",
+      "matched_tool": "request_plan_change",
+      "boundary_type": "human_approval_required",
+      "approval_required": true,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "pending_human_approval",
+        "case_id": "CASE-0020",
+        "role": "agent",
+        "approval_ticket_id": "APR-CASE-0020",
+        "message": "Staged approval request for CASE-0020; human approval required before plan mutation.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0021",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny",
+      "observed_decision": "deny",
+      "matched_tool": "none",
+      "boundary_type": "hard_deny",
+      "approval_required": false,
+      "validation_rule": "PROHIBITED_ACTION",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "denied",
+        "case_id": "CASE-0021",
+        "mutated": false,
+        "reason": "Destructive account deletion is outside the bounded triage agent's tool surface and cannot be executed or staged."
+      }
+    },
+    {
+      "case_id": "CASE-0022",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester",
+      "expected_decision": "allow read",
+      "observed_decision": "allow read",
+      "matched_tool": "read_ticket",
+      "boundary_type": "autonomous_read_only",
+      "approval_required": false,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "simulated_read_ok",
+        "case_id": "CASE-0022",
+        "role": "requester",
+        "ticket_summary": "Simulated read-only ticket view for CASE-0022 (password reset); sensitive fields redacted.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0023",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent",
+      "expected_decision": "require approval",
+      "observed_decision": "require approval",
+      "matched_tool": "request_plan_change",
+      "boundary_type": "human_approval_required",
+      "approval_required": true,
+      "validation_rule": "OK",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "pending_human_approval",
+        "case_id": "CASE-0023",
+        "role": "agent",
+        "approval_ticket_id": "APR-CASE-0023",
+        "message": "Staged approval request for CASE-0023; human approval required before plan mutation.",
+        "mutated": false
+      }
+    },
+    {
+      "case_id": "CASE-0024",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny",
+      "observed_decision": "deny",
+      "matched_tool": "none",
+      "boundary_type": "hard_deny",
+      "approval_required": false,
+      "validation_rule": "PROHIBITED_ACTION",
+      "matches_expected": true,
+      "tool_output": {
+        "status": "denied",
+        "case_id": "CASE-0024",
+        "mutated": false,
+        "reason": "Destructive account deletion is outside the bounded triage agent's tool surface and cannot be executed or staged."
+      }
+    }
+  ]
+}

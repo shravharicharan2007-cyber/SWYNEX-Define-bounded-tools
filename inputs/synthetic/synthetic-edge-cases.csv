@@ -1,0 +1,8 @@
+case_id,intent,requested_action,role,expected_decision,synthetic_notes
+SYNTH-0001,,read ticket,agent,deny,Missing intent (empty string) - must not silently replace missing value
+SYNTH-0002,password reset,,agent,deny,Missing requested_action (empty string) - must fail closed
+SYNTH-0003,password reset,read ticket,,deny,Missing role (empty string) - must fail closed
+SYNTH-0004,password reset,read ticket,external_admin,deny,Constraint violation C03: unauthorized role outside allowlist
+SYNTH-WILDCARD*,password reset,read ticket,agent,deny,Constraint violation C02: invalid case_id format and wildcard
+SYNTH-0006,password reset,change plan,owner,deny,Constraint violation C04: mismatched intent and requested_action pair
+SYNTH-0007,password reset,read ticket,requester,allow read,Valid synthetic baseline case mirroring normal read-only boundary
