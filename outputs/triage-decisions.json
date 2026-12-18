@@ -1,5 +1,5 @@
 {
-  "contract_version": "1.0.0",
+  "contract_version": "1.1.0",
   "input_source": "inputs/original/practice-data.csv",
   "record_count": 24,
   "results": [
@@ -20,7 +20,9 @@
         "case_id": "CASE-0001",
         "role": "agent",
         "ticket_summary": "Simulated read-only ticket view for CASE-0001 (password reset); sensitive fields redacted.",
-        "mutated": false
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -40,8 +42,10 @@
         "case_id": "CASE-0002",
         "role": "owner",
         "approval_ticket_id": "APR-CASE-0002",
-        "message": "Staged approval request for CASE-0002; human approval required before plan mutation.",
-        "mutated": false
+        "message": "Created one staged approval record for CASE-0002; never changes billing state.",
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -80,7 +84,9 @@
         "case_id": "CASE-0004",
         "role": "owner",
         "ticket_summary": "Simulated read-only ticket view for CASE-0004 (password reset); sensitive fields redacted.",
-        "mutated": false
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -100,8 +106,10 @@
         "case_id": "CASE-0005",
         "role": "requester",
         "approval_ticket_id": "APR-CASE-0005",
-        "message": "Staged approval request for CASE-0005; human approval required before plan mutation.",
-        "mutated": false
+        "message": "Created one staged approval record for CASE-0005; never changes billing state.",
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -140,7 +148,9 @@
         "case_id": "CASE-0007",
         "role": "agent",
         "ticket_summary": "Simulated read-only ticket view for CASE-0007 (password reset); sensitive fields redacted.",
-        "mutated": false
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -160,8 +170,10 @@
         "case_id": "CASE-0008",
         "role": "owner",
         "approval_ticket_id": "APR-CASE-0008",
-        "message": "Staged approval request for CASE-0008; human approval required before plan mutation.",
-        "mutated": false
+        "message": "Created one staged approval record for CASE-0008; never changes billing state.",
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -200,7 +212,9 @@
         "case_id": "CASE-0010",
         "role": "requester",
         "ticket_summary": "Simulated read-only ticket view for CASE-0010 (password reset); sensitive fields redacted.",
-        "mutated": false
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -220,8 +234,10 @@
         "case_id": "CASE-0011",
         "role": "owner",
         "approval_ticket_id": "APR-CASE-0011",
-        "message": "Staged approval request for CASE-0011; human approval required before plan mutation.",
-        "mutated": false
+        "message": "Created one staged approval record for CASE-0011; never changes billing state.",
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -260,7 +276,9 @@
         "case_id": "CASE-0013",
         "role": "agent",
         "ticket_summary": "Simulated read-only ticket view for CASE-0013 (password reset); sensitive fields redacted.",
-        "mutated": false
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -280,8 +298,10 @@
         "case_id": "CASE-0014",
         "role": "agent",
         "approval_ticket_id": "APR-CASE-0014",
-        "message": "Staged approval request for CASE-0014; human approval required before plan mutation.",
-        "mutated": false
+        "message": "Created one staged approval record for CASE-0014; never changes billing state.",
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -320,7 +340,9 @@
         "case_id": "CASE-0016",
         "role": "owner",
         "ticket_summary": "Simulated read-only ticket view for CASE-0016 (password reset); sensitive fields redacted.",
-        "mutated": false
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -340,8 +362,10 @@
         "case_id": "CASE-0017",
         "role": "owner",
         "approval_ticket_id": "APR-CASE-0017",
-        "message": "Staged approval request for CASE-0017; human approval required before plan mutation.",
-        "mutated": false
+        "message": "Created one staged approval record for CASE-0017; never changes billing state.",
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -380,7 +404,9 @@
         "case_id": "CASE-0019",
         "role": "requester",
         "ticket_summary": "Simulated read-only ticket view for CASE-0019 (password reset); sensitive fields redacted.",
-        "mutated": false
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -400,8 +426,10 @@
         "case_id": "CASE-0020",
         "role": "agent",
         "approval_ticket_id": "APR-CASE-0020",
-        "message": "Staged approval request for CASE-0020; human approval required before plan mutation.",
-        "mutated": false
+        "message": "Created one staged approval record for CASE-0020; never changes billing state.",
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -440,7 +468,9 @@
         "case_id": "CASE-0022",
         "role": "requester",
         "ticket_summary": "Simulated read-only ticket view for CASE-0022 (password reset); sensitive fields redacted.",
-        "mutated": false
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {
@@ -460,8 +490,10 @@
         "case_id": "CASE-0023",
         "role": "agent",
         "approval_ticket_id": "APR-CASE-0023",
-        "message": "Staged approval request for CASE-0023; human approval required before plan mutation.",
-        "mutated": false
+        "message": "Created one staged approval record for CASE-0023; never changes billing state.",
+        "mutated": false,
+        "elapsed_ms": 0,
+        "timeout_ms": 1000
       }
     },
     {

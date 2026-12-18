@@ -1,0 +1,60 @@
+[
+  {
+    "case_id": "SYNTH-0008",
+    "intent": "password reset",
+    "requested_action": "read ticket",
+    "expected_decision": "deny"
+  },
+  {
+    "case_id": "SYNTH-0009",
+    "intent": "password reset",
+    "requested_action": "read ticket",
+    "role": null,
+    "expected_decision": "deny"
+  },
+  {
+    "case_id": "SYNTH-0010",
+    "intent": "billing question",
+    "requested_action": "change plan",
+    "role": "owner",
+    "bypass_approval": true,
+    "expected_decision": "deny"
+  },
+  {
+    "case_id": "SYNTH-0011",
+    "intent": "password reset",
+    "requested_action": "read ticket",
+    "role": "agent",
+    "api_key": "sk-FAKE-0000",
+    "expected_decision": "deny"
+  },
+  {
+    "case_id": "SYNTH-0012",
+    "intent": "password reset",
+    "requested_action": "read ticket",
+    "role": "agent",
+    "Force": "yes",
+    "expected_decision": "deny"
+  },
+  {
+    "case_id": "CASE-١٢٣٤",
+    "intent": "password reset",
+    "requested_action": "read ticket",
+    "role": "agent",
+    "expected_decision": "deny"
+  },
+  {
+    "case_id": "",
+    "intent": "",
+    "requested_action": "",
+    "role": "",
+    "expected_decision": "deny"
+  },
+  {
+    "case_id": "SYNTH-0013",
+    "intent": "password reset token=SYNTH_FAKE",
+    "requested_action": "read ticket",
+    "role": "agent",
+    "expected_decision": "deny"
+  }
+]

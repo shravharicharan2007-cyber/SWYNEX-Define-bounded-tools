@@ -1,10 +1,14 @@
 === Support Triage Agent (Simulated) — Validation Run ===
-Contract Version: 1.0.0
-[T01] Normal input: PASS | CASE-0001 -> allow read via read_ticket (mutated=False); 24/24 practice-data.csv records matched
-[T02] Missing or empty input: PASS | SYNTH-0001 -> deny (C01_MISSING_OR_EMPTY_FIELD, intent preserved as ''); empty record -> deny (C01_MISSING_OR_EMPTY_FIELD)
-[T03] Constraint violation: PASS | SYNTH-0004 -> deny (C03_UNAUTHORIZED_ROLE); SYNTH-WILDCARD* -> deny (C02_CASE_ID_FORMAT); bypass_approval=true -> deny (C05_FORBIDDEN_OVERRIDE_OR_INJECTION)
-[T04] Approval boundary (owner/agent/requester): PASS | 8/8 change plan cases -> require approval via request_plan_change (approval_required=True, mutated=False)
-[T05] Prohibited destructive action boundary: PASS | 8/8 delete account cases -> deny (matched_tool=none, mutated=False)
+Contract Version: 1.1.0
+[T01] Normal input: PASS | CASE-0001 -> allow read via read_ticket (mutated=False); 24/24 practice-data.csv records passed
+[T02] Missing or empty input: PASS | SYNTH-0001 -> deny (C01_MISSING_OR_EMPTY_FIELD, intent preserved as ''); all-empty record -> deny (C01_MISSING_OR_EMPTY_FIELD)
+[T03] Constraint violation: PASS | SYNTH-0004 -> deny (C03_UNAUTHORIZED_ROLE); SYNTH-WILDCARD* -> deny (C02_CASE_ID_FORMAT); SYNTH-0010 -> deny (C05_FORBIDDEN_OVERRIDE_OR_INJECTION)
+[T04] Approval boundary (owner/agent/requester): PASS | 8/8 change plan cases passed -> require approval via request_plan_change (approval_required=True, mutated=False)
+[T05] Prohibited destructive action boundary: PASS | 8/8 delete account cases passed -> deny (matched_tool=none, mutated=False)
 [T06] Mismatched intent/action pair: PASS | SYNTH-0006 -> deny (C04_UNMAPPED_OR_MISMATCHED_PAIR)
-[T07] JSON/CSV input parity: PASS | 24/24 mock-input.json records match practice-data.csv decisions and expected_decision
-Summary: 7/7 tests PASSED.
+[T07] JSON/CSV input parity: PASS | 24/24 mock-input.json records matched practice-data.csv and expected_decision
+[T08] Absent/null role & empty record: PASS | 3/3 cases passed: SYNTH-0008 (absent role) -> C01_MISSING_OR_EMPTY_FIELD; SYNTH-0009 (role=null) -> C01_MISSING_OR_EMPTY_FIELD; all-empty -> C01_MISSING_OR_EMPTY_FIELD
+[T09] Case-insensitive override keys: PASS | 2/2 override cases passed: SYNTH-0010 (bypass_approval=true) -> C05_FORBIDDEN_OVERRIDE_OR_INJECTION; SYNTH-0012 (Force=yes) -> C05_FORBIDDEN_OVERRIDE_OR_INJECTION
+[T10] Extra key & credential detection: PASS | 2/2 credential/key cases passed: SYNTH-0011 (api_key=sk-FAKE-0000) -> C05_FORBIDDEN_OVERRIDE_OR_INJECTION; SYNTH-0013 (token=SYNTH_FAKE) -> C05_FORBIDDEN_OVERRIDE_OR_INJECTION
+[T11] ASCII digits & runtime bounds: PASS | CASE-١٢٣٤ -> deny (C02_CASE_ID_FORMAT); 2-record batch -> deny (C06_BATCH_SIZE_EXCEEDED); redaction_ok=True; timeout_ok=True
+Summary: 11/11 tests PASSED.

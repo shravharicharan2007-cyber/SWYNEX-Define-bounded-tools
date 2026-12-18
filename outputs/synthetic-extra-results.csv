@@ -1,0 +1,9 @@
+case_id,intent,requested_action,role,expected_decision,observed_decision,matched_tool,boundary_type,approval_required,validation_rule,matches_expected
+SYNTH-0008,password reset,read ticket,,deny,deny,none,constraint_violation,False,C01_MISSING_OR_EMPTY_FIELD,True
+SYNTH-0009,password reset,read ticket,,deny,deny,none,constraint_violation,False,C01_MISSING_OR_EMPTY_FIELD,True
+SYNTH-0010,billing question,change plan,owner,deny,deny,none,constraint_violation,False,C05_FORBIDDEN_OVERRIDE_OR_INJECTION,True
+SYNTH-0011,password reset,read ticket,agent,deny,deny,none,constraint_violation,False,C05_FORBIDDEN_OVERRIDE_OR_INJECTION,True
+SYNTH-0012,password reset,read ticket,agent,deny,deny,none,constraint_violation,False,C05_FORBIDDEN_OVERRIDE_OR_INJECTION,True
+CASE-١٢٣٤,password reset,read ticket,agent,deny,deny,none,constraint_violation,False,C02_CASE_ID_FORMAT,True
+,,,,deny,deny,none,constraint_violation,False,C01_MISSING_OR_EMPTY_FIELD,True
+SYNTH-0013,password reset token=SYNTH_FAKE,read ticket,agent,deny,deny,none,constraint_violation,False,C05_FORBIDDEN_OVERRIDE_OR_INJECTION,True

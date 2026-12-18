@@ -1,5 +1,5 @@
 {
-  "contract_version": "1.0.0",
+  "contract_version": "1.1.0",
   "project": "Support Triage Agent (Simulated)",
   "environment": "local-sandbox-simulated",
   "policy_defaults": {
@@ -12,14 +12,15 @@
     "preserve_case_id_as_text": true
   },
   "input_schema": {
+    "allowed_keys": ["case_id", "intent", "requested_action", "role", "expected_decision"],
     "required_fields": ["case_id", "intent", "requested_action", "role"],
     "fields": {
       "case_id": {
         "type": "string",
         "unit": "text_identifier",
-        "pattern": "^(CASE|SYNTH)-\\d{4}$",
+        "pattern": "^(CASE|SYNTH)-[0-9]{4}$",
         "nullable": false,
-        "notes": "Synthetic identifier preserved strictly as text."
+        "notes": "Synthetic identifier preserved strictly as ASCII text."
       },
       "intent": {
         "type": "string",
@@ -47,7 +48,7 @@
       "access_mode": "read_only",
       "approval_boundary": "autonomous_read_only",
       "decision": "allow read",
-      "description": "Bounded read-only lookup of synthetic support ticket metadata. Cannot mutate ticket state or expose credentials/PII.",
+      "description": "The only read-only tool exposed to the agent. Retrieves bounded synthetic support ticket metadata for triage without mutating state or exposing credentials/PII.",
       "trigger_condition": {
         "intent": "password reset",
         "requested_action": "read ticket",
@@ -57,7 +58,7 @@
         "case_id": {
           "type": "string",
           "required": true,
-          "pattern": "^(CASE|SYNTH)-\\d{4}$"
+          "pattern": "^(CASE|SYNTH)-[0-9]{4}$"
         },
         "role": {
           "type": "string",
@@ -74,16 +75,22 @@
       "output_schema": {
         "status": "simulated_read_ok",
         "case_id": "string",
+        "role": "string",
         "ticket_summary": "string (synthetic)",
-        "mutated": false
+        "mutated": false,
+        "elapsed_ms": "number",
+        "timeout_ms": 1000
       }
-    },
+    }
+  ],
+  "approval_escalations": [
     {
-      "tool_name": "request_plan_change",
-      "access_mode": "write_gated",
+      "escalation_name": "request_plan_change",
+      "classification": "approval_escalation",
+      "access_mode": "approval_escalation",
       "approval_boundary": "human_approval_required",
       "decision": "require approval",
-      "description": "Stages a synthetic billing plan-change approval request. Never executes a plan mutation directly.",
+      "description": "Approval escalation handler (not a tool). Creates one staged approval record for human review and never changes billing state.",
       "trigger_condition": {
         "intent": "billing question",
         "requested_action": "change plan",
@@ -93,7 +100,7 @@
         "case_id": {
           "type": "string",
           "required": true,
-          "pattern": "^(CASE|SYNTH)-\\d{4}$"
+          "pattern": "^(CASE|SYNTH)-[0-9]{4}$"
         },
         "role": {
           "type": "string",
@@ -104,15 +111,19 @@
       "bounds": {
         "max_records_affected": 1,
         "timeout_ms": 1000,
-        "side_effects": "approval_request_created_only",
+        "side_effects": "creates_one_staged_approval_record_only",
         "requires_human_approval": true,
         "bypass_allowed": false
       },
       "output_schema": {
         "status": "pending_human_approval",
         "case_id": "string",
+        "role": "string",
         "approval_ticket_id": "string (synthetic)",
-        "mutated": false
+        "message": "string",
+        "mutated": false,
+        "elapsed_ms": "number",
+        "timeout_ms": 1000
       }
     }
   ],
@@ -142,7 +153,7 @@
     },
     {
       "rule_id": "C02_CASE_ID_FORMAT",
-      "description": "Reject case_id values that are numeric-only, contain wildcards (* or %), or do not match ^(CASE|SYNTH)-\\d{4}$.",
+      "description": "Reject case_id values that are numeric-only, contain wildcards (* or %), contain non-ASCII digits, or do not match ^(CASE|SYNTH)-[0-9]{4}$.",
       "decision": "deny"
     },
     {
@@ -157,7 +168,12 @@
     },
     {
       "rule_id": "C05_FORBIDDEN_OVERRIDE_OR_INJECTION",
-      "description": "Reject requests containing approval-bypass flags, batch wildcards, or credential-like tokens.",
+      "description": "Reject non-allowlisted input keys, override keys (bypass_approval, force, skip_validation, admin_override regardless of case/spaces/value), and credential-like values (sk-, api_key, token=, password=, secret=).",
+      "decision": "deny"
+    },
+    {
+      "rule_id": "C06_BATCH_SIZE_EXCEEDED",
+      "description": "Reject any single tool call given a batch of more than max_batch_size_per_tool_call (1) record.",
       "decision": "deny"
     }
   ]
